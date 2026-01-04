@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+
+<h2>Edit Product</h2>
+
+{% for i in pdetails %}
+
+<form action="{% url 'UpdateProduct' %}" method="POST">
+    {% csrf_token %}
+
+   <label for="pname">ID</label>
+  <input type="text" id="ID" name="pID" value="{{i.id}}" readonly>
+
+  <label for="pname">Product Name</label>
+  <input type="text" id="fname" name="pName" value="{{i.name}}">
+
+  <label for="pdes">Product Description</label>
+  <textarea name="pDescription" >{{i.description}} </textarea>
+
+
+    <label for="price">Price</label>
+  <input type="number" id="price" name="pPrice" value="{{i.price}}">
+
+  <label for="date">Date</label>
+  <input type="date" id="date" name="pdate" value="{{i.created_at | date:'Y-m-d'}}">
+
+
+  
+  <input type="submit" value="Update">
+</form>
+
+{% endfor %}
+
+{% endblock body %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+
+<h2>Add Event</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+
+  <label for="ename">Event Name</label>
+  <input type="text" id="ename" name="eName" placeholder="Event name..">
+
+    <label for="elocation">Event Location</label>
+  <input type="text" id="elocation" name="eLocation" placeholder="Event Location..">
+
+  <label for="pdes">Event Description</label>
+  <textarea name="eDescription" > </textarea>
+
+
+  <label for="date">Date</label>
+  <input type="date" id="date" name="edate" >
+
+  
+  <input type="submit" value="Submit">
+</form>
+
+<br> <br> <br> 
+
+
+
+<h1 style="text-align: center;">Product List</h1>
+
+<table>
+  <tr>
+    <th>Event Name</th>
+    <th>Event Location</th>
+    <th>Event Description</th>
+    <th>Date</th>
+    <th>Action</th>
+  </tr>
+
+{% for i in evendata %}
+  <tr>
+    <td>{{i.name}}</td>
+    <td>{{i.location}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.date}}</td>
+    <td>
+        <a href="{% url 'EditEvent' i.id %}" style="text-decoration: none;">Edit | </a>
+        <a href="{% url 'DeleteEvent' i.id %}" style="text-decoration: none;">Delete</a>
+    </td>
+  </tr>
+{% endfor %}
+
+</table>
+
+
+{% endblock body %}

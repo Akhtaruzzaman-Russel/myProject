@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+
+<h2>Edit Event</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+
+  <label for="ename">Event Name</label>
+  <input type="text" id="ename" name="eName" placeholder="Event name..">
+
+    <label for="elocation">Event Location</label>
+  <input type="text" id="elocation" name="eLocation" placeholder="Event Location..">
+
+  <label for="pdes">Event Description</label>
+  <textarea name="eDescription" > </textarea>
+
+
+  <label for="date">Date</label>
+  <input type="date" id="date" name="edate" >
+
+  
+  <input type="submit" value="Update">
+</form>
+
+
+{% endblock body %}
